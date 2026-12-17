@@ -8,119 +8,342 @@
 
     <link rel="stylesheet" href="https://static.daf-shoes.com/_Art/web/standard/css/component.css">
     <script type="text/javascript" src="https://www.daf-shoes.com/site/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="https://static.daf-shoes.com/_Art/web/standard/js/component.js"></script>
 </head>
 <body>
 
-<div class="header">
-    <div class="header__menu">
-        <a class="pt-all" href="product-category.html">全部商品</a>
-        <a href="product-category.html">新品</a>
-        <a href="product-category.html">暢銷</a>
-        <a href="product-category.html">鞋款</a>
-        <a href="product-category.html">包款</a>
-        <a href="https://www.daf-shoes.com/product/pageSet/3329">穿搭</a>
-        <a href="product-event.html" style="color: #CF93CC;">SALE</a>
-    </div>
-
-    <div class="header__logo">
-        <a href="index.html"><img src="https://www.daf-shoes.com/site/images/daf-logo.svg" alt="D+AF"></a>
-    </div>
-
-    <div class="header__syslink">
-        <button type="button" class="header__syslink__search"><i class="icon-search"></i></button>
-        
-        <a class="header__syslink__member" href="member.html"><i class="icon-member"></i></a>
-
-        <a class="header__syslink__cart" href="checkout.html"><i class="icon-cart"></i><span class="header__syslink__cart-total">10</span></a>
-        <button class="header__syslink__menu mobile" type="button"><i class="icon-menu"></i></button>
-    </div>
-</div><!-- END .header -->
-
+    
 <!-- 內容開始 -->
-<link rel="stylesheet" href="https://static.daf-shoes.com/_Art/landingpage/swiper-bundle.min.css" />
+<link rel="stylesheet" href="https://static.daf-shoes.com/_Art/landingpage/product.css" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
-body { overflow-x: hidden; background: #000000; }
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
+body { overflow-x: hidden; }
 
-.daf-container { color: #000000; font-size: 16px; font-weight: normal; letter-spacing: 0.5px;
-    font-family: 'Jost', 'Microsoft JhengHei', '黑體', sans-serif, serif; background: #FFFFFF; }
+.daf-container { position: relative; color: #000000; font-size: 16px; font-weight: normal; letter-spacing: 0.5px;
+    font-family: 'Oswald', 'Microsoft JhengHei', '黑體', sans-serif, serif; background: #FFFFFF; }
 .daf-container * { -webkit-box-sizing: border-box; -moz-box-sizing: border-box; box-sizing: border-box; }
 .daf-container section:not(.mainkv) { position: relative; width: 100%; margin: 0 auto; }
 .daf-container img { display: block; width: 100%; height: auto; }
 .daf-container a { color: #000000; text-decoration: none !important; }
 .daf-container a:hover { text-decoration: none !important; }
-.daf-container a > .pic { display: block; overflow: hidden; }
+.daf-container a > .pic { display: block; position: relative; overflow: hidden; }
 .daf-container a > .pic img { transition: 0.3s; }
 .daf-container a:hover > .pic img { transform: scale(1.02); }
 .daf-container .mobile { display: none; }
+.daf-container h1, 
+.daf-container h2 { margin: 0 auto 20px auto; font-size: 40px; font-weight: bold; text-align: center; text-transform: uppercase; }
+.daf-container h3 { margin: -20px auto 20px auto; font-size: 18px; font-weight: normal; text-align: center; }
+.daf-container .padding-have { padding: 8dvh 5%; }
+.daf-container .more-btns { width: 100%; max-width: 1000px; margin: 0 auto;
+    display: flex; flex-flow: wrap; gap: 10px; justify-content: center; align-items: center; }
+.daf-container .more-btn { display: flex; flex-flow: nowrap; justify-content: center; align-items: center; 
+    width: 100%; max-width: 360px; margin: 0 auto; padding: 10px 20px; color: #000000; font-size: 20px; text-decoration: none;
+    background: none; border: 2px solid #000000; border-radius: 99em; transition: 0.3s; }
+.daf-container .more-btn:hover { color: #FFFFFF; background: #000000; border-color: #000000; }
+.daf-container .more-btn .icon-arrow { display: inline-block; width: 18px; height: 18px; margin-left: 5px;
+    background: url('https://static.daf-shoes.com/_Art/news/2024/240820/arrow.svg') no-repeat center; background-size: contain; }
+.daf-container .more-btn:hover .icon-arrow { background-image: url('https://static.daf-shoes.com/_Art/news/2024/240820/arrow-w.svg'); }
 
 .mainkv { position: relative; width: 100%; z-index: 0; }
-.mainkv .mainkv-list { width: 100%; }
-.mainkv .mainkv-list .swiper-slide { display: block; overflow: hidden; }
-.mainkv .swiper-button-prev, .mainkv .swiper-button-next { display: none; }
-.mainkv .swiper-pagination { bottom: 10px; }
-.mainkv .swiper-pagination-bullet { width: 10px; height: 10px; margin: 0 6px; background: #FFFFFF; }
+
+.quick-link { margin: 0 auto; }
+.quick-link-menu { display: flex; flex-flow: nowrap; justify-content: center; 
+    width: 100%; border-collapse: collapse; gap: 10px; }
+.quick-link-menu > a { white-space: nowrap; padding: 5px 15px; 
+    font-size: 18px; font-weight: 600; border: 1px solid #000000; transition: 0.3s; }
+.quick-link-menu > a:hover { background: #000000; color: #FFFFFF; }
+
+.flex-two { display: flex; flex-flow: nowrap; justify-content: center; align-items: center; }
+.flex-two > a, .flex-two > div { position: relative; display: block; width: 100%; overflow-x: clip; }
+
+.pt-grid { padding: 6dvh 0; }
+.pt-grid .pt-list { max-width: 1280px; }
+.pt-item { padding: 0; background: #FFFFFF; }
+.pt-item .pt-info { width: 100%; padding: 15px 20px; }
+.pt-item .pt-info .name { margin-top: 20px !important; height: 36px; font-size: 16px; font-weight: 600; line-height: 120%; overflow: hidden; }
+.pt-item .pt-info .price { margin-top: 5px; font-size: 14px; }
+.pt-item .price .sale { display: inline-block; color: #8E1013; font-size: 22px; font-weight: bold; }
+.pt-item .price .original { display: inline-block; margin-right: 10px; color: #C4C4C4; text-decoration: line-through; }
+.daf-container .pt-list .pt-item .pt-img { padding: 0;}
+.daf-container .pt-list .pt-item .pt-info { margin-top: -20px; z-index: 1; }
+
+.bottom-info { padding: 10dvh 0; text-align: center; }
+.bottom-info .icon { display: inline-block; width: 60px; height: 42px; margin-bottom: 10px; }
 
 @media (max-width: 820px) {
-    .daf-container { font-size: 15px; -webkit-text-size-adjust: none; }
+    .daf-container { font-size: 14px; -webkit-text-size-adjust: none; }
     .daf-container .pc { display: none; }
     .daf-container .mobile { display: block; }
+    .daf-container h1, .daf-container h2 { font-size: 30px;}
+    .daf-container h3 { font-size: 16px; }
+    .daf-container .padding-have { padding: 8dvh 0; }
+    .daf-container .padding-have.menu { padding: 2dvh 0; }
+    .daf-container .more-btn { width: 70%; font-size: 18px; }
+
+    .quick-link { margin: 20px 15px; overflow-x: auto; }
+    .quick-link-menu { justify-content: flex-start; }
+    .quick-link-menu > a { font-size: 16px; }
+
+    .flex-two { flex-flow: column; }
+
+    .pt-grid { padding: 3dvh 0; }
+    .bottom-info { padding: 5dvh 15px; }
+}
+
+.daf-lookbook, .daf-lookbook * { box-sizing: border-box; }
+.daf-lookbook { --ink: #000000; position: relative; background: #f2f0ef; color: var(--ink); font-family: Arial, "Noto Sans TC", sans-serif; overflow: hidden; width: 100%; isolation: isolate; }
+.daf-lookbook .dl-stage { --card-spacing-ratio: .24; height: 88dvh; position: relative; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; outline-offset: -4px; }
+.daf-lookbook .dl-stage.dragging { cursor: grabbing; }
+.daf-lookbook .dl-track { position: absolute; inset: 0; pointer-events: none; }
+.daf-lookbook .dl-card { position: absolute; left: 50%; bottom: 7%; height: 87%; width: max-content; transform-origin: center bottom; will-change: transform, opacity; pointer-events: none; }
+.daf-lookbook .dl-card img { display: block; height: 100%; width: auto; max-width: none; object-fit: contain; -webkit-user-drag: none; }
+.daf-lookbook .dl-greeting { position: absolute; inset: 0; z-index: 25; display: grid; place-items: center; margin: 0; padding-inline: 5%; color: #5d3c29; font-size: clamp(60px, 12dvw, 120px); font-family: "Oswald", sans-serif; font-weight: 700; line-height: 1; text-align: center; pointer-events: none; user-select: none; }
+.daf-lookbook .dl-arrow { position: absolute; z-index: 30; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border: none; border-radius: 50%; background: none; color: var(--ink); font-size: 48px; cursor: pointer; }
+.daf-lookbook .dl-prev { left: 4%; }
+.daf-lookbook .dl-next { right: 4%; }
+.daf-lookbook .dl-hint { position: absolute; bottom: 1%; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 10px; letter-spacing: .19em; z-index: 30; pointer-events: none; }
+.daf-lookbook .dl-footer { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 20px 5% 28px; border-top: 1px solid #000000; }
+.daf-lookbook .dl-info { display: grid; gap: 6px; }
+.daf-lookbook .dl-count { font-size: 11px; letter-spacing: .16em; }
+.daf-lookbook .dl-name { font-size: 17px; }
+.daf-lookbook .dl-shop { justify-self: end; color: #FFFFFF; background: #000000; border: none; padding: 10px 15px; text-decoration: none; font-size: 12px; letter-spacing: .12em; white-space: nowrap; }
+.daf-lookbook .dl-dots { display: flex; gap: 4px; }
+.daf-lookbook .dl-dot { width: 24px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.daf-lookbook .dl-dot:after { content: ''; width: 10px; height: 10px; border-radius: 99em; background: rgb(0,0,0,0.5); }
+.daf-lookbook .dl-dot[aria-current=true]:after { background: #000000; width: 15px; height: 15px; }
+.daf-lookbook button:focus-visible, .daf-lookbook a:focus-visible { outline: 2px solid #3a49ba; outline-offset: 3px; }
+
+@media(max-width:600px) {
+    .daf-lookbook .dl-stage { --card-spacing-ratio: .36; --card-fade-out-distance: 1.5; height: clamp(340px, 62svh, 580px); }
+    .daf-lookbook .dl-arrow { display: none; }
+    .daf-lookbook .dl-footer { grid-template-columns: 1fr auto; gap: 8px; padding: 16px 5%; }
+    .daf-lookbook .dl-dots { grid-column: 1/-1; grid-row: 2; justify-self: center; }
+}
+
+.confetti { position: fixed; top: 0; width: 10px; height: 10px; background-color: #333b76; opacity: 0.8; pointer-events: none; z-index: 9999; }
+
+@keyframes fall {
+    to { transform: translateY(100vh) rotateZ(360deg); opacity: 0; }
 }
 </style>
 
 <div class="daf-container">
-    <!-- <section class="mainkv">
-        <div class="swiper-container mainkv-list">
-            <div class="swiper-wrapper">
-				<div class="swiper-slide">
-                    <img class="pc" src="images/mainkv1.jpg" alt="">
-                    <img class="mobile" src="images/mainkv-m1.jpg" alt="">
-                </div>
-
-                <div class="swiper-slide">
-                    <img class="pc" src="images/mainkv2.jpg" alt="">
-                    <img class="mobile" src="images/mainkv-m2.jpg" alt="">
-                </div>
-			</div>
-			<div class="swiper-button-next"></div>
-			<div class="swiper-button-prev"></div>
-			<div class="swiper-pagination"></div>
-		</div>
-    </section> -->
-    
     <section class="mainkv">
-        <div class="pc"><img src="images/index-1201.jpg"></div>
-        <div class="mobile">
-            <div><img src="images/index-1201-m.jpg"></div>
+        <a href="#">
+            <div class="pc"><img src="mainkv.jpg" alt=""></div>
+            <div class="mobile"><img src="mainkv-m.jpg" alt=""></div>
+        </a>
+    </section>
+
+    <section class="daf-lookbook" aria-label="靴款穿搭展示">
+        <header class="dl-head"></header>
+        <div class="dl-stage" tabindex="0" aria-label="左右拖曳或使用方向鍵切換穿搭">
+            <p class="dl-greeting">HELLO, 2027</p>
+            <div class="dl-track"></div>
+            <button class="dl-arrow dl-prev" type="button" aria-label="上一款">〈</button><button
+                class="dl-arrow dl-next" type="button" aria-label="下一款">〉</button>
+            <div class="dl-hint"></div>
+        </div>
+        <footer class="dl-footer">
+            <div class="dl-info" aria-live="polite"><span class="dl-count"></span><span class="dl-name"></span>
+            </div>
+            <div class="dl-dots" aria-label="選擇穿搭"></div><a class="dl-shop"
+                href="https://www.daf-shoes.com/product/pageSet/280">SHOP NOW ➜</a>
+        </footer>
+    </section>
+
+    <section class="flex-two">
+        <a href="#">
+            <img src="clt1.jpg" alt="">
+        </a>
+
+        <a href="#">
+            <img src="clt2.jpg" alt="">
+        </a>
+    </section>
+
+    <section class="padding-have menu" style="padding-bottom: 0;">
+        <div class="quick-link">
+            <div class="quick-link-menu">
+                <a href="https://www.daf-shoes.com/product/pageSet/3376">IDOLMODE女團靴</a>
+                <a href="https://www.daf-shoes.com/product/pageSet/1866">禦寒首選</a>
+                <a href="https://www.daf-shoes.com/product/pageSet/3413">通勤上班鞋</a>
+                <a href="https://www.daf-shoes.com/product/pageSet/3435">迪士尼系列</a>
+                <a href="https://www.daf-shoes.com/product/pageSet/3412">寬腳友善</a>
+                <a href="https://www.daf-shoes.com/product/pageSet/1875">41+大尺碼專區</a>
+            </div>
         </div>
     </section>
-</div><!-- END .daf-container -->
-<script src="https://static.daf-shoes.com/_Art/landingpage/swiper-bundle.min.js"></script>
-<script>
-var swiper = new Swiper('.mainkv-list', {
-	autoHeight: true,
-	spaceBetween: 0,
-    allowTouchMove: true, //允許手勢滑動切換 true | false
-    loop: true, //允許輪播重複執行 true | false
-	autoplay: {
-	  delay: 2500,
-	  disableOnInteraction: false,
-	},
-	navigation: {
-	  nextEl: ".swiper-button-next",
-	  prevEl: ".swiper-button-prev",
-	},
-    pagination: false,
 
-    //pagination是輪播下方的圓形點點, 要的話把註解拿掉即可
-	pagination: {
-	  el: ".swiper-pagination",
-      clickable: true,
-	},
-});
+    <section class="pt-grid">
+        <div class='pt-area'>
+            <h2>NEW IN</h2>
+            <h3>新品推薦</h3>
+            <div class='pt-list'>
+                <a class='pt-item' href='https://www.daf-shoes.com/product/search?searchName=S00008939'><div class='pt-img'><img src='https://static.daf-shoes.com/3e/7a/3e7a9f61cbf092190b9575ecf06b2896.jpeg'></div><div class='pt-info'><div class='name'>軟萌軟萌真皮羊毛厚底雪靴拖鞋</div><div class='price'><span class='original'>NT$ 2780</span> <span class='sale'>$ 1780</span></div></div></a>
+                <a class='pt-item' href='https://www.daf-shoes.com/product/search?searchName=S00008942'><div class='pt-img'><img src='https://static.daf-shoes.com/17/35/1735b71ac9fa577dc7cab1baf6970c8f.jpeg'></div><div class='pt-info'><div class='name'>慵懶主義單釦環輕量厚底褲管短靴</div><div class='price'><span class='original'>NT$ 2980</span> <span class='sale'>$ 1880</span></div></div></a>
+                <a class='pt-item' href='https://www.daf-shoes.com/product/search?searchName=S00008933'><div class='pt-img'><img src='https://static.daf-shoes.com/ef/15/ef15eda36e8a8aaa00b662dc70b61236.jpeg'></div><div class='pt-info'><div class='name'>完美特務可拆釦環及膝長靴</div><div class='price'><span class='original'>NT$ 3580</span> <span class='sale'>$ 2280</span></div></div></a>
+                <a class='pt-item' href='https://www.daf-shoes.com/product/search?searchName=S00008945'><div class='pt-img'><img src='https://static.daf-shoes.com/0b/a3/0ba3fbd6e3e823b2033a89e0e9ca9c1f.jpeg'></div><div class='pt-info'><div class='name'>靜音模式小V口尖頭褲管長靴</div><div class='price'><span class='original'>NT$ 3080</span> <span class='sale'>$ 1980</span></div></div></a>
+                <a class='pt-item' href='https://www.daf-shoes.com/product/search?searchName=S00008944'><div class='pt-img'><img src='https://static.daf-shoes.com/33/83/3383d1df6723981b6e3a43e69431db0f.jpeg'></div><div class='pt-info'><div class='name'>潮模氣場可拆釦環靜音跟褲管長靴</div><div class='price'><span class='original'>NT$ 3380</span> <span class='sale'>$ 2180</span></div></div></a>
+                <a class='pt-item' href='https://www.daf-shoes.com/product/search?searchName=S00008947'><div class='pt-img'><img src='https://static.daf-shoes.com/d1/4f/d14f88826819cdad28a6624ec2e1fc5a.jpeg'></div><div class='pt-info'><div class='name'>暗黑特攻多釦環後綁帶騎士長靴</div><div class='price'><span class='original'>NT$ 3580</span> <span class='sale'>$ 2280</span></div></div></a>
+                <a class='pt-item' href='https://www.daf-shoes.com/product/search?searchName=S00008946'><div class='pt-img'><img src='https://static.daf-shoes.com/0c/2d/0c2dd7ee382d0d32a8e968cdc827e802.jpeg'></div><div class='pt-info'><div class='name'>【真皮系列】騎士樂章靜音跟筆直長靴</div><div class='price'><span class='original'>NT$ 4080</span> <span class='sale'>$ 2680</span></div></div></a>
+                <a class='pt-item' href='https://www.daf-shoes.com/product/search?searchName=S00008941'><div class='pt-img'><img src='https://static.daf-shoes.com/41/8b/418b5510fefc51f9af68dcacc0ee6901.jpeg'></div><div class='pt-info'><div class='name'>冬日小熊兩穿法雪靴拖鞋</div><div class='price'><span class='original'>NT$ 2980</span> <span class='sale'>$ 1880</span></div></div></a>
+                <a class='pt-item' href='https://www.daf-shoes.com/product/search?searchName=S00008909'><div class='pt-img'><img src='https://static.daf-shoes.com/db/d4/dbd43c49380f739af7466b58105b4d68.jpeg'></div><div class='pt-info'><div class='name'>【3D零感雲織鞋】小桃莉綁帶圓尖頭娃娃鞋</div><div class='price'><span class='original'>NT$ 2680</span> <span class='sale'>$ 1680</span></div></div></a>
+                <a class='pt-item' href='https://www.daf-shoes.com/product/search?searchName=S00008940'><div class='pt-img'><img src='https://static.daf-shoes.com/2e/02/2e02dde16d8de84247a1c014f71b8913.jpeg'></div><div class='pt-info'><div class='name'>泰迪貴賓QQ毛瑪莉珍娃娃鞋</div><div class='price'><span class='original'>NT$ 1980</span> <span class='sale'>$ 1280</span></div></div></a>
+                <a class='pt-item' href='https://www.daf-shoes.com/product/search?searchName=S00008943'><div class='pt-img'><img src='https://static.daf-shoes.com/34/b2/34b25cab48bba38e59628a588986e120.jpeg'></div><div class='pt-info'><div class='name'>反轉魅力二穿靜音跟尖頭褲管靴</div><div class='price'><span class='original'>NT$ 2780</span> <span class='sale'>$ 1780</span></div></div></a>
+                <a class='pt-item' href='https://www.daf-shoes.com/product/search?searchName=S00008925'><div class='pt-img'><img src='https://static.daf-shoes.com/ab/a4/aba4bc43217ec8688fbca7efb35b07bd.jpeg'></div><div class='pt-info'><div class='name'>身高作弊7cm隱形增高褲管長靴</div><div class='price'><span class='original'>NT$ 3280</span> <span class='sale'>$ 2080</span></div></div></a>
+            </div><!-- END .pt-list -->
+        </div><!-- END .pt-area -->
+
+        <div class="more-btns">
+            <a class="more-btn" href="https://www.daf-shoes.com/product/pageSet/1762">最新上架 <i class="icon-arrow"></i></a>
+            <a class="more-btn" href="https://www.daf-shoes.com/product/pageSet/1735">美靴新品 <i class="icon-arrow"></i></a>
+        </div>
+    </section>
+
+    <section class="pt-grid">
+        <div class='pt-area'>
+            <h2>BESTSELLERS</h2>
+            <h3>人氣熱賣</h3>
+            <div class='pt-list'>
+                <a class='pt-item' href='https://www.daf-shoes.com/product/search?searchName=S00008842'><div class='pt-img'><img src='https://static.daf-shoes.com/de/8e/de8ea9742037212dfcb05a9931783893.jpeg'></div><div class='pt-info'><div class='name'>時尚探索三排釦輕量厚底過膝靴</div><div class='price'><span class='original'>NT$ 3380</span> <span class='sale'>$ 2180</span></div></div></a>
+                <a class='pt-item' href='https://www.daf-shoes.com/product/search?searchName=S00008788'><div class='pt-img'><img src='https://static.daf-shoes.com/39/fd/39fdd03a94b573d88259a6b3ad5ae8c8.jpeg'></div><div class='pt-info'><div class='name'>歐美帥氣方釦親膚棉後空跟鞋</div><div class='price'><span class='original'>NT$ 2480</span> <span class='sale'>$ 1580</span></div></div></a>
+                <a class='pt-item' href='https://www.daf-shoes.com/product/search?searchName=S00008844'><div class='pt-img'><img src='https://static.daf-shoes.com/cd/e0/cde0541715ee3c5e98d2e2dcd10b009d.jpeg'></div><div class='pt-info'><div class='name'>人氣舞台素面輕量厚底瘦瘦短靴</div><div class='price'><span class='original'>NT$ 2680</span> <span class='sale'>$ 1680</span></div></div></a>
+                <a class='pt-item' href='https://www.daf-shoes.com/product/search?searchName=S00008866'><div class='pt-img'><img src='https://static.daf-shoes.com/bc/4e/bc4e12b6adc5721346376c042411fc03.jpeg'></div><div class='pt-info'><div class='name'>【真皮系列】靜奢風格靜音跟瘦瘦短靴</div><div class='price'><span class='original'>NT$ 3680</span> <span class='sale'>$ 2380</span></div></div></a>
+                <a class='pt-item' href='https://www.daf-shoes.com/product/search?searchName=S00008881'><div class='pt-img'><img src='https://static.daf-shoes.com/60/a5/60a5652e0346fe9c968782279dbba710.jpeg'></div><div class='pt-info'><div class='name'>騎士精神仿舊感抓皺雙釦二穿長靴</div><div class='price'><span class='original'>NT$ 3280</span> <span class='sale'>$ 2080</span></div></div></a>
+                <a class='pt-item' href='https://www.daf-shoes.com/product/search?searchName=S00008632'><div class='pt-img'><img src='https://static.daf-shoes.com/79/db/79db456b262d3d97d772c8db4107cd4f.jpeg'></div><div class='pt-info'><div class='name'>【Lisa同款】女團風輕量厚底綁帶短靴</div><div class='price'><span class='original'>NT$ 2780</span> <span class='sale'>$ 1780</span></div></div></a>
+                <a class='pt-item' href='https://www.daf-shoes.com/product/search?searchName=S00008930'><div class='pt-img'><img src='https://static.daf-shoes.com/36/80/36806a068e1a3af5c3dcdc5188d5a494.jpeg'></div><div class='pt-info'><div class='name'>好穿冠軍雙釦環抓皺機車長靴</div><div class='price'><span class='original'>NT$ 3280</span> <span class='sale'>$ 2080</span></div></div></a>
+                <a class='pt-item' href='https://www.daf-shoes.com/product/search?searchName=S00008178'><div class='pt-img'><img src='https://static.daf-shoes.com/5a/74/5a74d21385527fc6acf0b566d9027fc6.jpeg'></div><div class='pt-info'><div class='name'>【Lisa同款】韓團指標素面厚底瘦瘦長靴	</div><div class='price'><span class='original'>NT$ 2980</span> <span class='sale'>$ 1880</span></div></div></a>
+                <a class='pt-item' href='https://www.daf-shoes.com/product/search?searchName=S00008843'><div class='pt-img'><img src='https://static.daf-shoes.com/07/90/0790153f40e6ebbdb7ac26e45276e848.jpeg'></div><div class='pt-info'><div class='name'>人氣舞台素面輕量厚底瘦瘦長靴</div><div class='price'><span class='original'>NT$ 3080</span> <span class='sale'>$ 1980</span></div></div></a>
+                <a class='pt-item' href='https://www.daf-shoes.com/product/search?searchName=S00007819'><div class='pt-img'><img src='https://static.daf-shoes.com/c6/6f/c66f7abbc429b2bf86533fb06c041d06.jpeg'></div><div class='pt-info'><div class='name'>美麗零死角．素面方頭高跟瘦瘦靴</div><div class='price'><span class='original'>NT$ 2680</span> <span class='sale'>$ 1680</span></div></div></a>
+                <a class='pt-item' href='https://www.daf-shoes.com/product/search?searchName=S00008829'><div class='pt-img'><img src='https://static.daf-shoes.com/f4/2a/f42afc45001e6a053e8073d23ca76c25.jpeg'></div><div class='pt-info'><div class='name'>【3D零感雲織鞋3.0】素面方頭瑪莉珍鞋</div><div class='price'><span class='original'>NT$ 2780</span> <span class='sale'>$ 1780</span></div></div></a>
+                <a class='pt-item' href='https://www.daf-shoes.com/product/search?searchName=S00008141'><div class='pt-img'><img src='https://static.daf-shoes.com/26/11/2611b8f10a20df268b71df248ab13f5b.jpeg'></div><div class='pt-info'><div class='name'>勁酷少女．圓頭加厚底綁帶短靴</div><div class='price'><span class='original'>NT$ 2680</span> <span class='sale'>$ 1680</span></div></div></a>
+            </div><!-- END .pt-list -->
+        </div><!-- END .pt-area -->
+
+        <div class="more-btns">
+            <a class="more-btn" href="https://www.daf-shoes.com/product/pageSet/958">48H快速出貨 <i class="icon-arrow"></i></a>
+            <a class="more-btn" href="https://www.daf-shoes.com/product/pageSet/280">最新熱銷榜 <i class="icon-arrow"></i></a>
+        </div>
+    </section>
+
+    <section class="bottom-info">
+        <div class="icon"><img src="https://static.daf-shoes.com/_Art/index/2025/251230/icon-b.svg"></div>
+        <div>單筆滿 $599 免運｜7 日鑑賞期｜30 日免費維修<br>輕鬆挑選你的專屬鞋履</div>
+    </section>
+</div><!-- END .daf-container -->
+
+<script>
+(() => {
+    const root = document.querySelector('.daf-lookbook');
+    if (!root) return;
+    // Edit each image, name and link here.
+    const looks = [
+        {image: 'look-1.png', name: '圓頭加厚底綁帶短靴', url: 'https://www.daf-shoes.com/product/show/8141/193/'},
+        {image: 'look-2.png', name: '素面方頭高跟瘦瘦靴', url: 'https://www.daf-shoes.com/product/show/7819/682/'},
+        {image: 'look-3.png', name: '雙釦環抓皺機車長靴', url: 'https://www.daf-shoes.com/product/show/8930/1525/'},
+        {image: 'look-4.png', name: '韓團素面厚底瘦瘦長靴', url: 'https://www.daf-shoes.com/product/show/8178/193/'},
+        {image: 'look-5.png', name: '三排釦輕量厚底過膝靴', url: 'https://www.daf-shoes.com/product/show/8842/193/'}];
+    const q = s => root.querySelector(s), stage = q('.dl-stage'), track = q('.dl-track'), dots = q('.dl-dots'), n = looks.length, mod = x => ((x % n) + n) % n;
+    const useLocalImages = location.protocol === 'file:';
+    const cards = looks.map((look, i) => {
+        const el = document.createElement('div');
+        el.className = 'dl-card';
+        el.setAttribute('aria-hidden', 'true');
+
+        const img = new Image();
+        const filename = new URL(look.image, document.baseURI).pathname.split('/').pop();
+        const localImage = `./${filename}`;
+        img.alt = '';
+        img.draggable = false;
+        img.addEventListener('error', () => {
+            img.src = useLocalImages ? look.image : localImage;
+        }, { once: true });
+        img.src = useLocalImages ? localImage : look.image;
+        el.append(img);
+        track.append(el);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'dl-dot';
+        dot.setAttribute('aria-label', `LOOK ${i + 1}`);
+        dot.onclick = () => go(i);
+        dots.append(dot);
+        return el;
+    });
+    let position = 0, target = 0, frame = 0, drag = null, active = -1; const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const stageStyle = getComputedStyle(stage);
+    function spacing() {
+        const ratio = Number(stageStyle.getPropertyValue('--card-spacing-ratio'));
+        return Math.min(220, stage.clientWidth * ratio);
+    }
+    function draw() {
+        const cardSpacing = spacing();
+        const fadeOutDistance = Number.parseFloat(stageStyle.getPropertyValue('--card-fade-out-distance')) || Infinity;
+        cards.forEach((el, i) => {
+            const d = mod(i - position + n / 2) - n / 2;
+            const a = Math.abs(d);
+            const scale = Math.max(.42, 1 - a * .23);
+            const edgeOpacity = Math.min(1, Math.max(0, (fadeOutDistance - a) * 2));
+            el.style.transform = `translateX(-50%) translateX(${d * cardSpacing}px) translateY(${-a * 12}px) scale(${scale})`;
+            el.style.opacity = String(Math.max(0, 1 - a * .23) * edgeOpacity);
+            el.style.filter = `blur(${a * 0.8}px)`;
+            el.style.zIndex = String(20 - Math.round(a * 6));
+        });
+        const index = mod(Math.round(position));
+        if (index !== active) {
+            active = index;
+            q('.dl-count').textContent = `LOOK ${String(index + 1).padStart(2)} / ${n}`;
+            q('.dl-name').textContent = looks[index].name;
+            q('.dl-shop').href = looks[index].url;
+            Array.from(dots.children).forEach((d, i) => d.setAttribute('aria-current', String(i === index)));
+        }
+    }
+    function tick() {frame = 0; const delta = target - position; if (reduced.matches || Math.abs(delta) < .001) {position = target; draw(); return } position += delta * .15; draw(); frame = requestAnimationFrame(tick)}
+    function animate() {if (!frame) frame = requestAnimationFrame(tick)} function step(d) {target = Math.round(target) + d; animate()} function go(i) {target = Math.round(position) + mod(i - Math.round(position) + n / 2) - n / 2; animate()}
+    q('.dl-prev').onclick = () => step(-1); q('.dl-next').onclick = () => step(1);
+    stage.addEventListener('keydown', e => {if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {e.preventDefault(); step(e.key === 'ArrowLeft' ? -1 : 1)} });
+    stage.addEventListener('pointerdown', e => {if (!e.isPrimary || e.button !== 0 || e.target.closest('button')) return; cancelAnimationFrame(frame); frame = 0; target = position; drag = {id: e.pointerId, x: e.clientX, start: position}; stage.setPointerCapture(e.pointerId); stage.classList.add('dragging')});
+    stage.addEventListener('pointermove', e => {if (!drag || drag.id !== e.pointerId) return; position = drag.start - (e.clientX - drag.x) / spacing(); target = position; draw()});
+    function end(e) {if (!drag || drag.id !== e.pointerId) return; const dx = e.clientX - drag.x; target = e.type === 'pointerup' && Math.abs(dx) > 35 && Math.abs(position - drag.start) < .5 ? Math.round(drag.start) + (dx < 0 ? 1 : -1) : Math.round(position); drag = null; stage.classList.remove('dragging'); animate()}
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => stage.addEventListener(t, end)); window.addEventListener('resize', draw); draw();
+})();
+</script>
+<script>
+const colors = ['#bf2e35', '#e3b36b', '#FFFFFF'];
+
+function createConfetti() {
+    const confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+
+    // 隨機顏色
+    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+    // 隨機位置與旋轉角度
+    confetti.style.left = Math.random() * window.innerWidth + 'px';
+    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+    // 隨機大小
+    const size = Math.floor(Math.random() * 8) + 5; // 5px ~ 12px
+    confetti.style.width = size + 'px';
+    confetti.style.height = size + 'px';
+
+    // 隨機動畫時間
+    const duration = Math.random() * 2 + 3; // 3~5秒
+    confetti.style.animation = `fall ${duration}s linear forwards`;
+
+    document.body.appendChild(confetti);
+
+    // 動畫結束後移除
+    setTimeout(() => {
+    confetti.remove();
+    }, duration * 1000);
+}
+
+// 每隔一小段時間產生碎片
+setInterval(createConfetti, 200);
 </script>
 <!-- 內容結束 -->
-
 
 </body>
 </html>
