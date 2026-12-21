@@ -138,7 +138,7 @@ body { overflow-x: hidden; }
 .daf-lookbook button:focus-visible, .daf-lookbook a:focus-visible { outline: 2px solid #3a49ba; outline-offset: 3px; }
 
 @media(max-width:600px) {
-    .daf-lookbook .dl-stage { --card-spacing-ratio: .36; --card-fade-out-distance: 1.5; height: clamp(340px, 62svh, 580px); }
+    .daf-lookbook .dl-stage { --card-spacing-ratio: .32; --card-fade-out-distance: 1.5; height: clamp(340px, 62svh, 580px); }
     .daf-lookbook .dl-arrow { display: none; }
     .daf-lookbook .dl-footer { grid-template-columns: 1fr auto; gap: 8px; padding: 16px 5%; }
     .daf-lookbook .dl-dots { grid-column: 1/-1; grid-row: 2; justify-self: center; }
@@ -263,10 +263,10 @@ body { overflow-x: hidden; }
     if (!root) return;
     // Edit each image, name and link here.
     const looks = [
-        {image: 'look-1.png', name: '圓頭加厚底綁帶短靴', url: 'https://www.daf-shoes.com/product/show/8141/193/'},
+        {image: 'look-4.png', name: '韓團素面厚底瘦瘦長靴', url: 'https://www.daf-shoes.com/product/show/8178/193/'},
         {image: 'look-2.png', name: '素面方頭高跟瘦瘦靴', url: 'https://www.daf-shoes.com/product/show/7819/682/'},
         {image: 'look-3.png', name: '雙釦環抓皺機車長靴', url: 'https://www.daf-shoes.com/product/show/8930/1525/'},
-        {image: 'look-4.png', name: '韓團素面厚底瘦瘦長靴', url: 'https://www.daf-shoes.com/product/show/8178/193/'},
+        {image: 'look-1.png', name: '圓頭加厚底綁帶短靴', url: 'https://www.daf-shoes.com/product/show/8141/193/'},
         {image: 'look-5.png', name: '三排釦輕量厚底過膝靴', url: 'https://www.daf-shoes.com/product/show/8842/193/'}];
     const q = s => root.querySelector(s), stage = q('.dl-stage'), track = q('.dl-track'), dots = q('.dl-dots'), n = looks.length, mod = x => ((x % n) + n) % n;
     const useLocalImages = location.protocol === 'file:';
