@@ -129,7 +129,7 @@ body { overflow-x: hidden; }
 .daf-lookbook .dl-footer { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 20px 5% 28px; border-top: 1px solid #000000; }
 .daf-lookbook .dl-info { display: grid; gap: 6px; }
 .daf-lookbook .dl-count { font-size: 11px; letter-spacing: .16em; }
-.daf-lookbook .dl-name { font-size: 17px; }
+.daf-lookbook .dl-name { justify-self: start; font-size: 17px; text-decoration: underline !important; }
 .daf-lookbook .dl-shop { justify-self: end; color: #FFFFFF; background: #000000; border: none; padding: 10px 15px; text-decoration: none; font-size: 12px; letter-spacing: .12em; white-space: nowrap; }
 .daf-lookbook .dl-dots { display: flex; gap: 4px; }
 .daf-lookbook .dl-dot { width: 24px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
@@ -149,7 +149,63 @@ body { overflow-x: hidden; }
 @keyframes fall {
     to { transform: translateY(100vh) rotateZ(360deg); opacity: 0; }
 }
+
+/*活動banner_電腦版*/
+.iconShow { position: fixed; display: none; right: 40px; bottom: 40px; z-index: 100000; }
+.iconShow .banner { width: 100%; max-width: 300px; overflow: hidden; }
+.iconShow .banner img { display: block; width: 100%; }
+.iconShow .banner .mobile { display: none; }
+.iconShow .close { position: absolute; width: 40px; height: 40px; right: 0; top: 0; background: transparent; cursor: pointer; }
+.iconShow-open { position: fixed; display: none; width: 40px; height: 120px; left: 0; bottom: 50px; 
+    background: url('https://static.daf-shoes.com/_Art/landingpage/event-open.svg') no-repeat center; cursor: pointer; z-index: 99999; }
+
+@media (max-width: 1024px) {
+    .iconShow { left: 40px; bottom: 40px; }
+}
+
+	
+/*活動banner_手機版*/
+@media (max-width: 640px) {
+	.iconShow { left: 0; bottom: 0; right: 0; }
+    .iconShow .banner { max-width: 100%; }
+    .iconShow .banner .pc { display: none; }
+    .iconShow .banner .mobile { display: block; }
+}
 </style>
+
+<!--活動BN,動態效果 -->
+<script src="https://static.daf-shoes.com/js/imagesloaded.pkgd.min.js"></script>
+<script type="text/javascript">
+		$(function(){
+			if( $('.iconShow').length > 0 ){
+				$('.iconShow').imagesLoaded(function(){
+					$('.iconShow').stop(false,true).slideToggle(300);
+				});
+				
+				$('.iconShow a.close').click(function(){	
+					$('.iconShow').stop(false,true).slideToggle(300);
+					$('.iconShow-open').stop(false,true).fadeToggle(300);
+				});
+				
+				$('.iconShow-open').click(function(){	
+					$('.iconShow').stop(false,true).slideToggle(300);
+					$('.iconShow-open').stop(false,true).fadeToggle(300);
+				});
+			}
+});
+</script>
+
+<!--活動banner,不使用就註解 -->
+<a class="iconShow-open"></a>
+<div class="iconShow"> 
+	<div class="banner">
+		<a href="#">
+			<img class="pc" src="bn_0101.png" alt="D+AF"/>
+            <img class="mobile" src="bn-m_0101.png" alt="D+AF"/>
+		</a>
+		<a class="close"></a>
+	</div>
+</div>
 
 <div class="daf-container">
     <section class="mainkv">
@@ -169,7 +225,7 @@ body { overflow-x: hidden; }
             <div class="dl-hint"></div>
         </div>
         <footer class="dl-footer">
-            <div class="dl-info" aria-live="polite"><span class="dl-count"></span><span class="dl-name"></span>
+            <div class="dl-info" aria-live="polite"><span class="dl-count"></span><a class="dl-name"></a>
             </div>
             <div class="dl-dots" aria-label="選擇穿搭"></div><a class="dl-shop"
                 href="https://www.daf-shoes.com/product/pageSet/280">SHOP NOW ➜</a>
@@ -318,8 +374,11 @@ body { overflow-x: hidden; }
         if (index !== active) {
             active = index;
             q('.dl-count').textContent = `LOOK ${String(index + 1).padStart(2)} / ${n}`;
-            q('.dl-name').textContent = looks[index].name;
-            q('.dl-shop').href = looks[index].url;
+            const look = looks[index];
+            const nameLink = q('.dl-name');
+            nameLink.textContent = look.name;
+            nameLink.href = look.url;
+            q('.dl-shop').href = look.url;
             Array.from(dots.children).forEach((d, i) => d.setAttribute('aria-current', String(i === index)));
         }
     }
